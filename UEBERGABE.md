@@ -1,4 +1,4 @@
-# Übergabe (Stand v1.0.0)
+# Übergabe (Stand v1.0.1)
 
 - `app.py` Start, Demo, Selbsttest · Version in `cupra/__init__.py`
 - `cupra/portal.py` Anmeldung und Download · `cupra/abfrage.py` Zeitplan, Import, Verlauf

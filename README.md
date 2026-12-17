@@ -1,6 +1,6 @@
 # Cupra-Dashboard-MK1
 
-Version **1.0.0** – zeigt die Daten eines Cupra (z. B. Raval) auf einer Webseite im eigenen Netzwerk.
+Version **1.0.1** – zeigt die Daten eines Cupra (z. B. Raval) auf einer Webseite im eigenen Netzwerk.
 Privates Projekt, kein Produkt von Cupra oder Volkswagen.
 
 ## Woher die Daten kommen
@@ -74,7 +74,7 @@ Mit Python 3.11 oder neuer läuft es auch ohne exe (`python app.py`), ohne Zusat
 
 ## Bauen
 
-- **GitHub Actions:** Push auf `main` baut die exe; ein Tag `v1.0.0` legt ein Release an.
+- **GitHub Actions:** Push auf `main` baut die exe; ein Tag `v1.0.1` legt ein Release an.
 - **Ohne Internet:** siehe [offline_build_kit/ANLEITUNG.md](offline_build_kit/ANLEITUNG.md).
 
 ## Bilder (Demo-Daten)

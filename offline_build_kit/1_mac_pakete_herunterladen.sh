@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cupra-Dashboard-MK1 Offline-Build-Kit v1.0.0
+# Cupra-Dashboard-MK1 Offline-Build-Kit v1.0.1
 # Schritt 1 von 3 - auf dem Mac (mit Internet). Auf dem Mac wird nichts installiert.
 if [ -z "${BASH_VERSION:-}" ] || shopt -qo posix; then exec /bin/bash "$0" "$@"; fi
 set -u

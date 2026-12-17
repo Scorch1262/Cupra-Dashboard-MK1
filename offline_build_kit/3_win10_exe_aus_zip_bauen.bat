@@ -1,5 +1,5 @@
 @echo off
-REM Cupra-Dashboard-MK1 Offline-Build-Kit v1.0.0 - Schritt 3 von 3 (Windows, ohne Internet)
+REM Cupra-Dashboard-MK1 Offline-Build-Kit v1.0.1 - Schritt 3 von 3 (Windows, ohne Internet)
 setlocal
 cd /d "%~dp0"
 set "PYTHONUTF8=1"

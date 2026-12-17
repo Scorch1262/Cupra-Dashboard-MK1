@@ -1,42 +1,35 @@
 """Erzeugt die Programmsymbole (nur beim Ändern des Motivs nötig; braucht Pillow).
 
-Motiv: kupferfarbene Fläche, Kompaktwagen von vorn, Blitz und Schriftzug RAVAL.
-Bewusst hell und ohne Herstellerlogo, damit es sich auf dem iPad von den
-anderen Dashboards unterscheidet.
+Stil wie die anderen Dashboards: dunkle Fläche, Linien in Amber und Türkis, keine Schrift.
+Motiv: Kompaktwagen von vorn mit Ladeblitz. Kein Herstellerlogo.
 """
 
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 WURZEL = Path(__file__).resolve().parent.parent
-BG, KUPFER, KUPFER2, TEAL = (11, 14, 17), (196, 122, 86), (150, 86, 60), (45, 212, 191)
-
-
-def schrift(groesse):
-    for name in ("DejaVuSans-Bold.ttf", "arialbd.ttf"):
-        try:
-            return ImageFont.truetype(name, groesse)
-        except OSError:
-            pass
-    return ImageFont.load_default(groesse)
+BG, AMBER, TEAL = (11, 14, 17), (245, 165, 36), (45, 212, 191)
 
 
 def zeichnen(n=1024):
-    bild = Image.new("RGB", (n, n), KUPFER)
+    bild = Image.new("RGB", (n, n), BG)
     d = ImageDraw.Draw(bild)
-    d.polygon([(0, 760), (n, 560), (n, n), (0, n)], fill=KUPFER2)
-    d.polygon([(590, 60), (385, 350), (505, 350), (430, 560), (660, 245), (535, 245)], fill=BG)
-    # Auto von vorn
-    for x in (232, 712):
-        d.rounded_rectangle((x, 690, x + 80, 800), 26, fill=BG)
-    d.polygon([(262, 610), (340, 470), (400, 440), (624, 440), (684, 470), (762, 610)], fill=BG)
-    d.rounded_rectangle((192, 590, 832, 750), 60, fill=BG)
-    d.polygon([(340, 578), (388, 494), (418, 478), (606, 478), (636, 494), (684, 578)], fill=KUPFER)
-    d.polygon([(232, 640), (375, 666), (345, 698), (240, 678)], fill=TEAL)
-    d.polygon([(792, 640), (649, 666), (679, 698), (784, 678)], fill=TEAL)
-    d.text((512, 892), "RAVAL", font=schrift(150), fill=(255, 255, 255), anchor="mm")
-    return bild
+    # Räder
+    for x in (222, 702):
+        d.rounded_rectangle((x, 830, x + 100, 940), 34, fill=AMBER)
+    # Dach als geschlossener Umriss
+    d.line([(214, 650), (324, 340), (394, 286), (630, 286), (700, 340), (810, 650)],
+           fill=AMBER, width=46, joint="curve")
+    # Ladeblitz in der Frontscheibe
+    d.polygon([(565, 330), (430, 490), (505, 490), (460, 600), (600, 428), (522, 428)], fill=TEAL)
+    d.rounded_rectangle((150, 620, 874, 862), 90, outline=AMBER, width=46)
+    # Scheinwerfer
+    d.polygon([(232, 700), (400, 728), (372, 772), (242, 748)], fill=TEAL)
+    d.polygon([(792, 700), (624, 728), (652, 772), (782, 748)], fill=TEAL)
+    mitte = Image.new("RGB", (n, n), BG)
+    mitte.paste(bild, (0, -100))
+    return mitte
 
 
 def main():
