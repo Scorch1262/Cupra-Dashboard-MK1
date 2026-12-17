@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.0.2 (17.12.2026)
+
+- README zeigt das neue Symbol unter eigenem Dateinamen (`docs/symbol.png`)
+
 ## 1.0.1 (17.12.2026)
 
 - Neues Programmsymbol im Stil der anderen Dashboards (dunkel, Amber und Türkis, ohne Schrift)

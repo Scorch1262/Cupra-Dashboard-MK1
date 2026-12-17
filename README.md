@@ -41,7 +41,7 @@ legen. Verarbeitete Dateien wandern nach `erledigt`, unlesbare nach `fehler`.
 
 Seite in Safari öffnen, dann *Teilen → Zum Home-Bildschirm*. Das eigene Symbol wird übernommen.
 
-![Symbol](web/icon-192.png)
+![Symbol](docs/symbol.png)
 
 ## MQTT
 
@@ -74,7 +74,7 @@ Mit Python 3.11 oder neuer läuft es auch ohne exe (`python app.py`), ohne Zusat
 
 ## Bauen
 
-- **GitHub Actions:** Push auf `main` baut die exe; ein Tag `v1.0.1` legt ein Release an.
+- **GitHub Actions:** Push auf `main` baut die exe; ein Tag `v1.0.2` legt ein Release an.
 - **Ohne Internet:** siehe [offline_build_kit/ANLEITUNG.md](offline_build_kit/ANLEITUNG.md).
 
 ## Bilder (Demo-Daten)

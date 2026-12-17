@@ -1,4 +1,4 @@
-# Offline-Build-Kit v1.0.1 – Cupra-Dashboard-MK1
+# Offline-Build-Kit v1.0.2 – Cupra-Dashboard-MK1
 
 Baut die Windows-exe auf einem PC ohne Internet. Der Mac lädt die Pakete, Windows installiert und baut.
 

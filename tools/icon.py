@@ -37,6 +37,8 @@ def main():
     for name, n in (("icon.png", 64), ("icon-192.png", 192), ("icon-512.png", 512),
                     ("apple-touch-icon.png", 180)):
         gross.resize((n, n), Image.LANCZOS).save(WURZEL / "web" / name)
+    # Eigener Name für die README, damit kein altes Bild aus dem Zwischenspeicher erscheint.
+    gross.resize((192, 192), Image.LANCZOS).save(WURZEL / "docs" / "symbol.png")
     gross.resize((256, 256), Image.LANCZOS).save(
         WURZEL / "icon.ico", sizes=[(s, s) for s in (16, 24, 32, 48, 64, 128, 256)])
 

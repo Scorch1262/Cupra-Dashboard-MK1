@@ -1,5 +1,5 @@
 @echo off
-REM Cupra-Dashboard-MK1 Offline-Build-Kit v1.0.1 - Schritt 2 von 3 (Windows, ohne Internet)
+REM Cupra-Dashboard-MK1 Offline-Build-Kit v1.0.2 - Schritt 2 von 3 (Windows, ohne Internet)
 REM Optional: Pfad zu python.exe als Parameter (Datei auf diese .bat ziehen).
 setlocal
 cd /d "%~dp0"
