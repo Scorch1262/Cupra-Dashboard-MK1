@@ -1,0 +1,15 @@
+# daten/ enthält den Zugriffsschlüssel und Fahrzeugdaten
+daten/
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+offline_build_kit/offline_pakete/
+offline_build_kit/venv/
+offline_build_kit/projekt/
+offline_build_kit/fertige_exe/
+offline_build_kit/*.zip
+offline_build_kit/paketliste.txt
+offline_build_kit/protokoll.txt
+offline_build_kit/build_tmp/

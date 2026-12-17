@@ -1,0 +1,3 @@
+raval_sample_dataset.json stammt unverändert aus
+https://github.com/mikrohard/CarConnectivity-connector-vw-eu-data-act (MIT-Lizenz,
+Copyright (c) 2026 Jernej Fijacko). Lizenztext: ../LIZENZEN.md

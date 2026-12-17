@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e11">
+<title>Cupra-Dashboard-MK1</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Raval">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo"><i></i></div>
+    <div><h1>Cupra-Dashboard</h1><div class="sub" id="version">MK1</div></div>
+  </div>
+  <nav>
+    <button data-tab="uebersicht" class="on">Übersicht</button>
+    <button data-tab="verlauf">Verlauf</button>
+    <button data-tab="werte">Alle Werte</button>
+    <button data-tab="mqtt">MQTT</button>
+    <button data-tab="einstellungen">Einstellungen</button>
+  </nav>
+  <div class="uhr" id="uhr"></div>
+</header>
+<main>
+  <div class="banner" id="banner" hidden></div>
+  <section id="uebersicht">
+    <div id="karten" class="karten"></div>
+    <div class="fusszeile"><button class="btn" id="jetzt">Jetzt abfragen</button><span id="fuss"></span><span class="msg" id="jetztmsg"></span></div>
+  </section>
+  <section id="verlauf" hidden>
+    <div class="unter">
+      <button data-tage="1">24 Stunden</button>
+      <button data-tage="7" class="on">7 Tage</button>
+      <button data-tage="30">30 Tage</button>
+      <button data-tage="90">90 Tage</button>
+    </div>
+    <div class="panel"><h2>Ladestand in % <span class="sub">(türkis hinterlegt: Laden)</span></h2>
+      <svg class="diagramm" id="diagramm"></svg><div class="klein" id="ablesen">&nbsp;</div></div>
+    <div class="panel"><h2>Ladevorgänge</h2><div id="ladungen"></div>
+      <p class="hinweis">Aus den regelmäßigen Abfragen abgeleitet. Beginn und Ende sind deshalb nur ungefähr, und es wird nur erfasst, was das Programm abgerufen oder importiert hat.</p></div>
+  </section>
+  <section id="werte" hidden>
+    <input class="suche" id="suche" placeholder="Suchen …">
+    <div class="panel"><h2>Empfangene Felder</h2><div id="rohwerte"></div></div>
+  </section>
+  <section id="mqtt" hidden>
+    <div class="panel">
+      <h2>MQTT-Broker <span class="badge" id="m-status"></span></h2>
+      <p class="steps">Jeder Wert bekommt ein eigenes Thema. Das Dashboard empfängt keine Befehle. Die Verbindung zum Broker ist unverschlüsselt.</p>
+      <label class="haken"><input type="checkbox" id="m-aktiv"> Werte an den Broker senden</label>
+      <div class="f">
+        <label>Adresse des Brokers<input id="m-host" autocomplete="off" placeholder="IP-Adresse oder Name"></label>
+        <label>Port<input id="m-port" inputmode="numeric"></label>
+        <label>Benutzer (optional)<input id="m-benutzer" autocomplete="off"></label>
+        <label>Passwort (optional)<input id="m-passwort" type="password" autocomplete="new-password"></label>
+        <label>Basis-Thema (darf leer sein)<input id="m-basis" autocomplete="off"></label>
+      </div>
+      <label class="haken"><input type="checkbox" id="m-retain"> Letzten Wert beim Broker speichern (Retain)</label>
+      <div class="acts"><button class="btn pri" id="m-speichern">Speichern</button><span class="msg" id="m-meldung"></span></div>
+    </div>
+    <div class="panel"><h2>Werte auswählen</h2>
+      <p class="steps">Nur angehakte Werte werden gesendet. Die Auswahl wird sofort gespeichert.</p>
+      <div class="acts"><button class="btn" id="m-alle">Alle auswählen</button><button class="btn" id="m-keine">Alle abwählen</button><span class="msg" id="m-wahlmeldung"></span></div>
+      <table class="tbl" id="m-themen"></table></div>
+  </section>
+  <section id="einstellungen" hidden>
+    <div class="panel schmal">
+      <h2>Einmalig im Portal einrichten</h2>
+      <ol class="steps">
+        <li>Am <a href="https://eu-data-act.vwgroup-datahub.com/" target="_blank" rel="noopener noreferrer">EU-Data-Act-Portal des VW-Konzerns</a> mit deinem <b>Cupra-Konto</b> anmelden und das Auto verbinden (Data clusters → Vehicle overview).</li>
+        <li>Beim Fahrzeug <b>Get customised data</b> wählen: fortlaufende Lieferung, alle <b>15 Minuten</b>, alle Datengruppen.</li>
+        <li>Hier dieselbe E-Mail und dasselbe Passwort eintragen. Die ersten Daten können etwas dauern.</li>
+      </ol>
+    </div>
+    <div class="panel schmal">
+      <h2>Zugang</h2>
+      <div class="f">
+        <label>E-Mail des Cupra-Kontos<input id="email" type="email" autocomplete="off" spellcheck="false"></label>
+        <label>Passwort<input id="passwort" type="password" autocomplete="new-password"></label>
+        <label>VIN (leer = erstes Fahrzeug)<input id="vin" maxlength="20" autocomplete="off" spellcheck="false"></label>
+        <label>Portal prüfen alle<select id="intervall"></select></label>
+      </div>
+      <div class="acts"><button class="btn pri" id="speichern">Speichern</button><span class="msg" id="konfigmsg"></span></div>
+      <p class="hinweis">Die Zugangsdaten bleiben auf dem Dashboard-Rechner (unter Windows verschlüsselt) und werden nur an den
+        Anmeldeserver von VW gesendet. Diese Webseite überträgt Eingaben im Heimnetz unverschlüsselt:
+        das Passwort am besten direkt am Dashboard-Rechner eingeben.</p>
+    </div>
+    <div class="panel schmal">
+      <h2>Datei importieren</h2>
+      <p class="steps">Falls die automatische Anmeldung nicht klappt: das neueste ZIP im Portal herunterladen und hier hochladen
+        (ZIP oder JSON, auch mehrere). Oder in diesen Ordner legen: <b id="ordner"></b></p>
+      <div class="acts"><input type="file" id="datei" accept=".zip,.json" multiple><span class="msg" id="importmsg"></span></div>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

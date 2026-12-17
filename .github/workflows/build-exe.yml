@@ -1,0 +1,77 @@
+name: Windows-EXE bauen
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  APP_NAME: Cupra-Dashboard-MK1
+  PYTHONUTF8: "1"
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Pakete installieren
+        run: python -m pip install -r requirements.txt -r requirements-build.txt
+
+      - name: Version lesen
+        shell: bash
+        run: |
+          VERSION=$(python -c "from cupra import APP_VERSION; print(APP_VERSION)")
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "PKG=$APP_NAME-v$VERSION-windows" >> "$GITHUB_ENV"
+
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+
+      - name: EXE bauen
+        run: >
+          pyinstaller --noconfirm --onefile --console
+          --name ${{ env.APP_NAME }} --icon icon.ico
+          --add-data "web;web"
+          app.py
+
+      - name: Gebaute EXE prüfen (Weboberfläche, Datenweg)
+        run: dist/${{ env.APP_NAME }}.exe --selbsttest
+
+      - name: Paket zusammenstellen
+        shell: bash
+        run: |
+          mkdir -p "out/$PKG/daten/import"
+          cp "dist/$APP_NAME.exe" README.md CHANGELOG.md LIZENZEN.md "out/$PKG/"
+          cp -r docs "out/$PKG/docs"
+          printf 'Hier speichert das Dashboard Einstellungen und die Zugangsdaten.\r\n' > "out/$PKG/daten/LIESMICH.txt"
+          cd out && 7z a "../$PKG.zip" "$PKG" > /dev/null
+          KIT="$APP_NAME-Offline-Build-Kit"
+          cp -r ../offline_build_kit "$KIT"
+          7z a "../$KIT.zip" "$KIT" > /dev/null
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ${{ env.PKG }}
+          path: ${{ env.PKG }}.zip
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ${{ env.APP_NAME }}-Offline-Build-Kit
+          path: ${{ env.APP_NAME }}-Offline-Build-Kit.zip
+
+      - name: Release anlegen (nur bei Tag v…)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            ${{ env.PKG }}.zip
+            ${{ env.APP_NAME }}-Offline-Build-Kit.zip
+          generate_release_notes: true

@@ -1,0 +1,1 @@
+# Das Programm braucht nur die Python-Standardbibliothek.
